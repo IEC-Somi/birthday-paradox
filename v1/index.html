@@ -193,9 +193,58 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
+  <style>
+    .archive-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      margin: 0 0 24px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      color: #aab1c8;
+      background: rgba(255, 255, 255, .035);
+      font-size: .85rem;
+      line-height: 1.4;
+    }
+
+    .archive-banner p { margin: 0; }
+    .archive-banner a { color: #a995ff; }
+    .archive-banner a:hover { color: #ff88ba; }
+    .archive-banner-controls { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+    .archive-banner label { font-weight: 400; }
+
+    .archive-banner select {
+      min-width: 0;
+      min-height: 30px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 560px) {
+      .archive-banner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
   <main>
+    <div class="archive-banner" role="note">
+      <p>你正在瀏覽舊版 v1（2026-12-26）</p>
+      <div class="archive-banner-controls">
+        <a href="../">回到最新版</a>
+        <label for="archiveVersion">切換版本</label>
+        <select id="archiveVersion">
+          <option value="../">v4（最新）</option>
+          <option value="../v3/">v3</option>
+          <option value="../v2/">v2</option>
+          <option value="../v1/" selected>v1</option>
+        </select>
+      </div>
+    </div>
     <div class="eyebrow">機率直覺實驗室 · 01</div>
     <h1>生日悖論：<br><span>23 人就有一半機率？</span></h1>
     <p class="intro">一年有 365 天，為什麼一小群人裡就很容易遇到相同生日？調整人數，看看精確計算與隨機模擬如何互相印證。</p>
@@ -334,6 +383,15 @@
     peopleInput.addEventListener("change", update);
     simulateButton.addEventListener("click", runSimulation);
     update();
+  </script>
+  <script>
+    (() => {
+      const picker = document.getElementById("archiveVersion");
+      picker.addEventListener("change", () => { location.href = picker.value; });
+      window.addEventListener("pageshow", () => {
+        for (const option of picker.options) option.selected = option.defaultSelected;
+      });
+    })();
   </script>
 </body>
 </html>
