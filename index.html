@@ -179,12 +179,31 @@
     .explanation p { margin: 0; color: var(--muted); }
     .explanation strong { color: var(--text); }
     .formula { color: #d5cbff; font: 1.18rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+    .insights { margin-top: 48px; }
+    .insights h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.2; }
+    .insights-intro { max-width: 650px; margin: 0; color: var(--muted); }
+    .insight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+
+    .insight {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .insight-num { color: var(--purple); font: 700 .8rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; }
+    .insight h3 { margin: 10px 0 8px; font-size: 1.12rem; }
+    .insight p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .takeaway { margin: 30px 0 0; font-size: 1.05rem; font-weight: 700; text-align: center; }
     footer { margin: 22px 0 0; color: #858da8; font-size: .82rem; text-align: center; }
+    footer a { color: var(--purple); }
 
     @media (max-width: 560px) {
       body { padding: 32px 15px; }
       .people-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
       .stats { grid-template-columns: 1fr; }
+      .insight-grid { grid-template-columns: 1fr; }
       .explanation { grid-template-columns: 1fr; }
       .formula { white-space: normal; }
     }
@@ -232,7 +251,38 @@
       <p><strong>經典結論：</strong>23 人時，至少一組生日相同的精確機率約為 <strong>50.73%</strong>，略高於一半。這是因為要比較每一對人的生日；先算所有人生日都不同的機率，再用 1 減去它。</p>
       <div class="formula" aria-label="碰撞機率等於一減去生日全不相同的機率">P(重複) = 1 − P(全不同)</div>
     </section>
-    <footer>假設生日在 365 天中均勻且獨立分布；不考慮閏年。</footer>
+
+    <section class="insights" aria-labelledby="insightsTitle">
+      <h2 id="insightsTitle">這件事告訴我們什麼？</h2>
+      <p class="insights-intro">23 人就能撞生日，是因為我們低估了「任兩人配對」的數量。同一個道理，出現在生活、資安和工程裡。</p>
+
+      <div class="insight-grid">
+        <article class="insight">
+          <div class="insight-num">01</div>
+          <h3>巧合比你想的常見</h3>
+          <p>遇到同名同姓、異地巧遇老同學，總覺得是緣分。但 23 人之間就有 253 組配對，樣本一大，「不可思議的巧合」幾乎必然發生。下次覺得太巧的時候，先想想總共有多少種可能的配對。</p>
+        </article>
+        <article class="insight">
+          <div class="insight-num">02</div>
+          <h3>駭客也在用的數學：生日攻擊</h3>
+          <p>想讓兩份不同的檔案產生相同的雜湊值，不必試遍所有可能，只要試到總數的平方根左右。所以 128 位元的雜湊，抗碰撞強度其實只有約 64 位元。這是 MD5、SHA-1 被淘汰、改用 SHA-256 的原因之一。</p>
+        </article>
+        <article class="insight">
+          <div class="insight-num">03</div>
+          <h3>隨機 ID 也會撞號</h3>
+          <p>6 位數驗證碼有 100 萬種組合，但只要發給約 1,177 人，就有一半機率出現重複。32 位元的隨機 ID 約有 43 億種，到 7.7 萬筆時也會有一半機率撞號。設計 ID、短網址或雜湊表時，要拿資料量跟「可能值總數的平方根」比，不是跟總數比。</p>
+        </article>
+        <article class="insight">
+          <div class="insight-num">04</div>
+          <h3>直覺不可靠時，就算一算</h3>
+          <p>大部分人會猜要 183 人才有一半機率，實際只要 23 人。人腦習慣線性思考，不擅長處理組合數的增長。面對機率問題，動手算一次或跑一次模擬，比憑感覺可靠。就像上面的實驗，按一下按鈕就能驗證。</p>
+        </article>
+      </div>
+
+      <p class="takeaway">我們常低估「任兩者相遇」的機率，因為可能的配對數比想像中多得多。</p>
+    </section>
+
+    <footer>假設生日在 365 天中均勻且獨立分布；不考慮閏年。 · <a href="v1/">查看舊版頁面</a></footer>
   </main>
 
   <script>
