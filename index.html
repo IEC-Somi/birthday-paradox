@@ -199,6 +199,42 @@
     footer { margin: 22px 0 0; color: #858da8; font-size: .82rem; text-align: center; }
     footer a { color: var(--purple); }
 
+    .link-button {
+      min-height: 0;
+      padding: 0;
+      border-radius: 4px;
+      color: var(--purple);
+      background: none;
+      font-size: inherit;
+      font-weight: inherit;
+      text-decoration: underline;
+    }
+
+    .link-button:hover { transform: none; filter: none; color: var(--pink); }
+
+    .changelog {
+      width: min(520px, calc(100% - 30px));
+      max-height: calc(100% - 60px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--text);
+      background: #1b2035;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
+    }
+
+    .changelog::backdrop { background: rgba(8, 10, 20, .72); backdrop-filter: blur(3px); }
+    .changelog-body { padding: clamp(20px, 4vw, 30px); }
+    .changelog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .changelog h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
+    .changelog-close { min-height: 36px; padding: 0 14px; border-radius: 10px; font-size: .9rem; }
+    .changelog-entry { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .changelog h3 { margin: 0; color: var(--purple); font-size: 1rem; }
+    .changelog time { color: var(--muted); font-weight: 400; }
+    .changelog ul { margin: 10px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .93rem; }
+    .changelog li + li { margin-top: 4px; }
+    .changelog a { color: var(--purple); }
+
     @media (max-width: 560px) {
       body { padding: 32px 15px; }
       .people-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
@@ -282,8 +318,35 @@
       <p class="takeaway">我們常低估「任兩者相遇」的機率，因為可能的配對數比想像中多得多。</p>
     </section>
 
-    <footer>假設生日在 365 天中均勻且獨立分布；不考慮閏年。 · <a href="v1/">查看舊版頁面</a></footer>
+    <footer>假設生日在 365 天中均勻且獨立分布；不考慮閏年。 · <a href="v1/">查看舊版頁面</a> · <button class="link-button" id="openChangelog" type="button" aria-haspopup="dialog">更新紀錄</button></footer>
   </main>
+
+  <dialog class="changelog" id="changelog" aria-labelledby="changelogTitle">
+    <div class="changelog-body">
+      <div class="changelog-head">
+        <h2 id="changelogTitle">更新紀錄</h2>
+        <button class="changelog-close" id="closeChangelog" type="button">關閉</button>
+      </div>
+
+      <section class="changelog-entry">
+        <h3>v2 · <time datetime="2027-01-01">2027-01-01</time></h3>
+        <ul>
+          <li>新增「這件事告訴我們什麼？」區塊：四張啟示卡片與結語。</li>
+          <li>第 4 張卡片改寫為「反直覺，但千真萬確」，補上 70 人時機率 99.9%。</li>
+          <li>第 1 張卡片標題改為「偶然的巧合就會成為必然」。</li>
+          <li>舊版頁面保存於 v1/，footer 可直接前往。</li>
+          <li>footer 新增「更新紀錄」按鈕。</li>
+        </ul>
+      </section>
+
+      <section class="changelog-entry">
+        <h3>v1 · <time datetime="2026-12-26">2026-12-26</time></h3>
+        <ul>
+          <li>首次發布：人數選擇、成員示意圖、精確機率計算與 100,000 次隨機模擬。 <a href="v1/">查看此版本</a></li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
 
   <script>
     "use strict";
@@ -384,6 +447,13 @@
     peopleInput.addEventListener("change", update);
     simulateButton.addEventListener("click", runSimulation);
     update();
+
+    const changelog = document.getElementById("changelog");
+    document.getElementById("openChangelog").addEventListener("click", () => changelog.showModal());
+    document.getElementById("closeChangelog").addEventListener("click", () => changelog.close());
+    changelog.addEventListener("click", (event) => {
+      if (event.target === changelog) changelog.close();
+    });
   </script>
 </body>
 </html>
